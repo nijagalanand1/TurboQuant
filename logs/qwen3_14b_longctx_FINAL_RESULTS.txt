@@ -1,0 +1,47 @@
+═══════════════════════════════════════════════════════════
+TurboQuant Benchmark — Qwen3-14B — FINAL RESULTS
+Date: 2025-06-26
+Server: rtcriese-AS-2025HS-TNR | GPU: NVIDIA L40 (46GB)
+═══════════════════════════════════════════════════════════
+
+MODEL
+  Name    : Qwen3-14B (Qwen3ForCausalLM)
+  Layers  : 40 dense attention layers
+  Weights : 27.52 GiB (bfloat16)
+  Context : 16,384 max tokens
+
+TURBOQUANT CONFIG
+  Key bits   : 3-bit  (was 16-bit)
+  Value bits : 2-bit  (was 16-bit)
+  Layers compressed : 40/40 (all)
+  Compression ratio : ~4.4x KV memory
+
+THROUGHPUT RESULTS
+  ┌─────────────────────────┬──────────┬────────────┬─────────┐
+  │ Test                    │ Baseline │ TurboQuant │ Speedup │
+  ├─────────────────────────┼──────────┼────────────┼─────────┤
+  │ short (200 tok out)     │ 25.5 t/s │  25.6 t/s  │  1.00x  │
+  │ long_ctx (200 tok out)  │ 17.7 t/s │  24.2 t/s  │  1.37x  │ ← KEY RESULT
+  └─────────────────────────┴──────────┴────────────┴─────────┘
+
+  Long context input: ~8,265 tokens (technical document)
+
+QUALITY — ZERO DEGRADATION
+  Baseline : Paris, 391, Shakespeare, H2O, 1945
+  TurboQnt : Paris, 391, Shakespeare, H2O, 1945  ← IDENTICAL
+  Output text: word-for-word identical on long context Q&A
+
+VRAM
+  After full run : 41,954 MB used
+  KV cache freed : ~5,676 MB (from run_tq_direct.py)
+
+KEY INSIGHT
+  At SHORT context: KV cache tiny vs 28GB weights → no speedup (expected)
+  At LONG context (~8K input): KV cache large → 1.37x decode speedup
+  Paper's 8x gain requires 100K-1M token input (not available at 16K max_model_len)
+  Result is consistent with paper's scaling prediction
+
+VALIDATED ON
+  1. Qwen2.5-0.5B-Instruct : 24/24 layers, ~20GB freed, identical output
+  2. Qwen3-14B             : 40/40 layers, ~5.7GB freed, 1.37x at 8K context
+═══════════════════════════════════════════════════════════

@@ -1,0 +1,38 @@
+{
+  "run_id": "20260626_105318",
+  "model": "gemma4-e2b",
+  "description": "Google Gemma 4 E2B (2B effective, 35 layers, hybrid)",
+  "key_bits": 3,
+  "value_bits": 2,
+  "prefix_caching": false,
+  "approx_input_tokens": 8265,
+  "output_tokens": 200,
+  "hooks_installed": 35,
+  "kv_freed_mb": 1.1,
+  "theoretical_speedup": 1.459,
+  "observed_speedup": 0.96,
+  "baseline": {
+    "longdoc_8k": {
+      "label": "~8265 tok in \u2192 200 tok out",
+      "tokens_generated": 200,
+      "elapsed_sec": 2.292,
+      "throughput_tps": 87.28,
+      "avg_watts": 191.2,
+      "total_joules": 438.0,
+      "joules_per_token": 2.19,
+      "vram_mb": 41690
+    }
+  },
+  "turboquant": {
+    "longdoc_8k": {
+      "label": "~8265 tok in \u2192 200 tok out",
+      "tokens_generated": 200,
+      "elapsed_sec": 2.385,
+      "throughput_tps": 83.87,
+      "avg_watts": 198.3,
+      "total_joules": 473.0,
+      "joules_per_token": 2.365,
+      "vram_mb": 42128
+    }
+  }
+}

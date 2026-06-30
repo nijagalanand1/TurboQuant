@@ -1,0 +1,24 @@
+Model: Qwen3-14B (40 layers, pure dense)
+Date: 2025-06-26
+
+RESULTS:
+  Layers compressed : 40/40
+  Key bits          : 3-bit
+  Value bits        : 2-bit
+  KV freed          : 5,676.7 MB (~5.7 GB)
+  Compression ratio : ~4.4x
+
+THROUGHPUT:
+  Baseline    : 25.6 tok/s
+  TurboQuant  : 25.6 tok/s
+  Ratio       : 1.0x (expected — short context, see note)
+
+QUALITY:
+  Baseline : Paris, 391, Shakespeare, H2O, 1945
+  TQ       : Paris, 391, Shakespeare, H2O, 1945 (IDENTICAL)
+
+OUTPUT MATCH: IDENTICAL (word for word)
+
+NOTE: Throughput gain requires long INPUT context (100K+ tokens).
+      At 200 output tokens KV cache is tiny — compute dominates.
+      5.7GB freed proves compression is working correctly.

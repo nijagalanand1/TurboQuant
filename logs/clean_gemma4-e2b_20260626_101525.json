@@ -1,0 +1,54 @@
+{
+  "run_id": "20260626_101525",
+  "model": "gemma4-e2b",
+  "description": "Google Gemma 4 E2B (2B effective, 35 layers, hybrid)",
+  "key_bits": 3,
+  "value_bits": 2,
+  "prefix_caching": false,
+  "hooks_installed": 35,
+  "kv_freed_mb": 1.1,
+  "baseline": {
+    "short_input": {
+      "label": "~461 tok in \u2192 200 tok out",
+      "tokens_generated": 1,
+      "elapsed_sec": 0.053,
+      "throughput_tps": 18.76,
+      "avg_watts": 77.8,
+      "total_joules": 4.1,
+      "joules_per_token": 4.1,
+      "vram_mb": 41210
+    },
+    "long_input": {
+      "label": "~1020 tok in \u2192 200 tok out",
+      "tokens_generated": 200,
+      "elapsed_sec": 1.639,
+      "throughput_tps": 122.03,
+      "avg_watts": 168.8,
+      "total_joules": 276.6,
+      "joules_per_token": 1.383,
+      "vram_mb": 41210
+    }
+  },
+  "turboquant": {
+    "short_input": {
+      "label": "~461 tok in \u2192 200 tok out",
+      "tokens_generated": 1,
+      "elapsed_sec": 0.151,
+      "throughput_tps": 6.62,
+      "avg_watts": 163.4,
+      "total_joules": 24.7,
+      "joules_per_token": 24.7,
+      "vram_mb": 41232
+    },
+    "long_input": {
+      "label": "~1020 tok in \u2192 200 tok out",
+      "tokens_generated": 200,
+      "elapsed_sec": 1.634,
+      "throughput_tps": 122.42,
+      "avg_watts": 181.6,
+      "total_joules": 296.7,
+      "joules_per_token": 1.484,
+      "vram_mb": 41234
+    }
+  }
+}

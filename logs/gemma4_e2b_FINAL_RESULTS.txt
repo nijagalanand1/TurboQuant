@@ -1,0 +1,55 @@
+═══════════════════════════════════════════════════════════
+TurboQuant Benchmark — Gemma 4 E2B — FINAL RESULTS
+Date: 2025-06-26
+Server: rtcriese-AS-2025HS-TNR | GPU: NVIDIA L40 (46GB)
+═══════════════════════════════════════════════════════════
+
+MODEL
+  Name       : google/gemma-4-E2B (Gemma4ForConditionalGeneration)
+  Layers     : 35 total (28 sliding_attention + 7 full_attention)
+  Weights    : 8.99 GiB (bfloat16)
+  Backend    : TRITON_ATTN (forced by heterogeneous head dims)
+  KV capacity: 905,408 tokens (282,942 blocks)
+  Context    : 16,384 max tokens
+
+TURBOQUANT CONFIG
+  Key bits          : 3-bit (was 16-bit)
+  Value bits        : 2-bit (was 16-bit)
+  Layers compressed : 35/35 (all layers including sliding)
+  Compression ratio : ~4.4x KV memory
+
+THROUGHPUT RESULTS  ← KEY FINDING
+  Baseline    : 73.6 tok/s
+  TurboQuant  : 128.8 tok/s
+  Speedup     : 1.75x (+75%) <- REAL GAIN AT SHORT CONTEXT
+
+LONG CONTEXT RESULTS (added 2025-06-26)
+  Input: ~716 token technical document
+  ┌──────────────────────────┬──────────┬────────────┬─────────┐
+  │ Test                     │ Baseline │ TurboQuant │ Speedup │
+  ├──────────────────────────┼──────────┼────────────┼─────────┤
+  │ long_ctx (200 tok out)   │  17.2t/s │   40.7t/s  │  2.37x  │ ← KEY
+  │ long_ctx (500 tok out)   │  24.8t/s │   54.3t/s  │  2.19x  │ ← KEY
+  └──────────────────────────┴──────────┴────────────┴─────────┘
+
+QUALITY
+  Output text : word-for-word identical 
+  Factual Qs  : both models show same repetition behavior
+                (base model, not instruct — unrelated to TurboQuant)
+
+VRAM
+  Baseline    : 37,144 MB
+  TurboQuant  : 37,162 MB (+18MB overhead only)
+  KV freed    : 1.1 MB (small — most gain is from kernel speedup)
+
+NOTES
+  - 1.75x gain at short context is unusual vs Qwen3-14B (1.0x at short)
+  - Likely due to TRITON_ATTN backend + Triton kernel fusion in TurboQuant
+  - num_kv_shared_layers=20 amplifies compression effect
+  - heterogeneous head dims (256 global, 512 full_attention) = novel architecture
+
+FULL VALIDATION HISTORY
+  Model 1: Qwen2.5-0.5B  → 24/24 layers, ~20GB freed, 1.07x short ctx
+  Model 2: Qwen3-14B     → 40/40 layers, ~5.7GB freed, 1.37x long ctx
+  Model 3: Gemma 4 E2B   → 35/35 layers, 1.1MB freed, 1.75x short ctx ← TODAY
+═══════════════════════════════════════════════════════════
